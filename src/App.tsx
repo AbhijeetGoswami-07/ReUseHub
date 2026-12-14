@@ -5,6 +5,7 @@ import { ToastProvider } from '@/contexts/ToastContext';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { ProtectedRoute, AdminRoute } from '@/components/auth/ProtectedRoute';
 import { ScrollToTop } from '@/components/common/ScrollToTop';
+import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 
 // Pages
 import { HomePage } from '@/pages/Home/HomePage';
@@ -26,7 +27,8 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
           <ScrollToTop />
@@ -75,6 +77,7 @@ export const App: React.FC = () => {
         </BrowserRouter>
       </ToastProvider>
     </AuthProvider>
+    </ErrorBoundary>
   );
 };
 
